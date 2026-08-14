@@ -1,25 +1,30 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import FeaturedBanner from "./components/FeaturedBanner";
-import FeaturedEvents from "./components/FeaturedEvents";
-import Categories from "./components/Categories";
-import Footer from "./components/Footer";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Home from "./pages/Home";
+import CreateEvent from "./pages/CreateEvent";
+import Tickets from "./pages/Tickets";
+import Login from "./pages/login";
+import Register from "./pages/Register";
+import Contact from "./pages/Contact";
+import Help from "./pages/Help";
+import UpcomingEvents from "./pages/UpcomingEvents";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
-    <>
-      <Navbar />
-
-      <Hero />
-
-      <FeaturedBanner />
-
-      <FeaturedEvents />
-
-      <Categories />
-
-      <Footer />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/create-event" element={<CreateEvent />} />
+        <Route path="/tickets" element={<Tickets />} />
+        <Route path="/upcoming-events" element={<UpcomingEvents />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

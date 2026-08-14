@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function EventCard({ title, date, time, location, image }) {
   return (
     <div className="event-card">
@@ -13,7 +15,13 @@ function EventCard({ title, date, time, location, image }) {
 
         <p className="event-location">📍 {location}</p>
 
-        <button className="ticket-button">Grab a Ticket</button>
+        <Link
+          to="/tickets"
+          state={{ eventTitle: title }}
+          className="ticket-button"
+        >
+          Grab a Ticket
+        </Link>
       </div>
     </div>
   );

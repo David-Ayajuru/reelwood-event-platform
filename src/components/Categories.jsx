@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Categories() {
   const categories = [
     {
@@ -40,11 +42,11 @@ function Categories() {
 
       <div className="category-container">
         {categories.map((category, index) => (
-          <div className="card" key={index}>
+          <Link to="/upcoming-events" className="card" key={index}>
             <div className="category-icon">{category.icon}</div>
 
             <h3>{category.title}</h3>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

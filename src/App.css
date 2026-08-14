@@ -1,5 +1,5 @@
 /* =========================
-   RESET
+   GLOBAL
 ========================= */
 
 * {
@@ -8,17 +8,20 @@
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  width: 100%;
-  min-height: 100%;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #fff;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
   color: #222;
+}
+
+button,
+input {
+  font-family: inherit;
 }
 
 /* =========================
@@ -30,36 +33,47 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 20px 50px;
+  padding: 18px 40px;
 
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
 
   z-index: 1000;
 }
 
 .logo {
   color: #0066ff !important;
-  font-size: 25px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-decoration: none;
 }
 
 .nav-links {
   display: flex;
-  align-items: center;
-  gap: 30px;
   list-style: none;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
 }
 
 .nav-links li {
-  color: white !important;
-  font-size: 14px;
-  cursor: pointer;
+  margin: 0;
+  padding: 0;
 }
 
-.nav-links li:hover {
-  color: #0066ff !important;
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0066ff;
 }
 
 .menu-button {
@@ -67,7 +81,7 @@ body {
   background: transparent;
   border: none;
   color: white;
-  font-size: 28px;
+  font-size: 30px;
   cursor: pointer;
 }
 
@@ -76,10 +90,9 @@ body {
 ========================= */
 
 .hero {
-  width: 100%;
   min-height: 650px;
 
-  background-image:
+  background:
     linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("/hero.jpg");
 
   background-size: cover;
@@ -93,169 +106,188 @@ body {
   padding: 120px 20px 70px;
 }
 
-/* IMPORTANT:
-   This makes the ticket/create box visible
-   above the background.
-*/
-
 .hero-box {
-  position: relative;
-  z-index: 5;
-
   width: 100%;
-  max-width: 520px;
+  max-width: 500px;
 
-  background: #ffffff;
+  background: white;
 
-  padding: 40px;
+  padding: 45px 40px;
 
-  border-radius: 8px;
+  border-radius: 14px;
 
   text-align: center;
 
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
 }
 
 .hero-box h1 {
+  font-size: 32px;
+  line-height: 1.2;
   color: #222;
-  font-size: 30px;
-  line-height: 1.25;
   margin-bottom: 15px;
 }
 
 .hero-box h2 {
+  font-size: 27px;
   color: #222;
-  font-size: 26px;
-  margin-bottom: 18px;
+  margin-bottom: 15px;
 }
 
 .hero-box h3 {
+  font-size: 20px;
   color: #222;
   margin: 20px 0;
 }
 
 .hero-box p {
+  font-size: 16px;
   color: #666;
-  font-size: 15px;
   line-height: 1.5;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
-
-.hero-box strong {
-  color: #222;
-}
-
-/* INPUTS */
 
 .hero-box input {
-  display: block;
-
   width: 100%;
+  padding: 15px;
 
-  padding: 14px 15px;
-
-  margin-bottom: 15px;
-
-  border: 1px solid #ccc;
-  border-radius: 5px;
-
-  background: white;
-  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 6px;
 
   font-size: 15px;
-
   outline: none;
+
+  margin-bottom: 15px;
 }
 
 .hero-box input:focus {
   border-color: #0066ff;
 }
 
-/* BUTTONS */
-
 .hero-box button {
   width: 100%;
-
-  padding: 14px 15px;
-
-  margin-top: 8px;
+  padding: 15px;
 
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
 
-  background: #1755c9;
+  background: #0066ff;
   color: white;
 
   font-size: 15px;
-  font-weight: 600;
+  font-weight: bold;
 
   cursor: pointer;
+
+  transition: 0.3s;
+
+  margin-bottom: 12px;
 }
 
 .hero-box button:hover {
-  background: #1045a8;
+  background: #0052cc;
+  transform: translateY(-2px);
 }
 
 /* =========================
-   TICKET SELECTOR
+   PAGE CONTENT
 ========================= */
 
-.ticket-row {
+.page {
+  min-height: 100vh;
+  padding: 120px 20px 60px;
+
   display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.page-box {
+  width: 100%;
+  max-width: 600px;
+
+  background: white;
+
+  padding: 40px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+
+  text-align: center;
+}
+
+/* =========================
+   TICKET PAGE
+========================= */
+
+.ticket-option {
+  display: flex;
+
   justify-content: space-between;
+
   align-items: center;
 
   padding: 15px 0;
 
   border-bottom: 1px solid #ddd;
+
+  text-align: left;
 }
 
-.ticket-info {
-  text-align: left;
+.ticket-option:last-of-type {
+  border-bottom: none;
 }
 
 .ticket-info strong {
   display: block;
+
+  font-size: 16px;
+
   margin-bottom: 5px;
 }
 
 .ticket-price {
   color: #555;
+
   font-size: 14px;
 }
 
 .ticket-controls {
   display: flex;
+
   align-items: center;
+
   gap: 10px;
 }
 
 .ticket-controls button {
-  width: 32px;
-  height: 32px;
+  width: 38px !important;
+  height: 38px;
 
-  padding: 0;
-  margin: 0;
+  padding: 0 !important;
 
-  border-radius: 50%;
+  margin: 0 !important;
 
-  background: white;
-  color: #1755c9;
-
-  border: 1px solid #1755c9;
+  border-radius: 6px !important;
 
   font-size: 20px;
 }
 
-.ticket-controls button:hover {
-  background: #1755c9;
-  color: white;
+.ticket-controls span {
+  min-width: 25px;
+
+  text-align: center;
+
+  font-weight: bold;
 }
 
-.ticket-controls span {
-  min-width: 20px;
-  text-align: center;
-  font-weight: bold;
+.total-section {
+  margin-top: 25px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #ddd;
 }
 
 /* =========================
@@ -298,9 +330,9 @@ body {
 }
 
 .featured-info h2 {
-  color: white;
   font-size: 40px;
   margin-bottom: 20px;
+  color: white;
 }
 
 .featured-details {
@@ -311,13 +343,15 @@ body {
 
 .featured-details span {
   background: rgba(0, 0, 0, 0.75);
+
   padding: 10px 15px;
+
   border-radius: 4px;
+
   font-size: 14px;
 }
 
 .featured-location {
-  color: white;
   font-size: 17px;
   line-height: 1.5;
   margin-bottom: 25px;
@@ -337,6 +371,10 @@ body {
   font-weight: bold;
 
   cursor: pointer;
+}
+
+.book-btn:hover {
+  background: #1d4ed8;
 }
 
 /* =========================
@@ -367,12 +405,12 @@ body {
 
 .colon {
   font-size: 40px;
-  color: white;
   font-weight: bold;
+  color: white;
 }
 
 /* =========================
-   EVENTS
+   UPCOMING / FEATURED EVENTS
 ========================= */
 
 .featured-events {
@@ -386,19 +424,31 @@ body {
   margin-bottom: 30px;
 }
 
-.events-container {
-  max-width: 1200px;
-  margin: 0 auto;
+/* =========================
+   EVENTS GRID
+========================= */
 
+.events-container {
   display: grid;
+
   grid-template-columns: repeat(3, 1fr);
 
   gap: 25px;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
 }
+
+/* =========================
+   EVENT CARD
+========================= */
 
 .event-card {
   background: white;
+
   border-radius: 5px;
+
   overflow: hidden;
 
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
@@ -413,12 +463,15 @@ body {
 .event-card img {
   width: 100%;
   height: 160px;
+
   object-fit: cover;
+
   display: block;
 }
 
 .event-time {
   background: rgba(0, 0, 0, 0.7);
+
   color: white;
 
   padding: 7px 10px;
@@ -435,15 +488,25 @@ body {
 
 .event-card h3 {
   font-size: 15px;
-  margin-bottom: 10px;
+
+  margin: 0 0 10px;
+
+  font-weight: 600;
 }
 
 .event-location {
-  color: #555;
   font-size: 11px;
+
+  color: #555;
+
   line-height: 1.4;
+
   margin-bottom: 12px;
 }
+
+/* =========================
+   TICKET BUTTON
+========================= */
 
 .ticket-button {
   width: 100%;
@@ -451,14 +514,51 @@ body {
   padding: 9px;
 
   border: none;
+
   border-radius: 3px;
 
   background: #1755c9;
+
   color: white;
 
   font-size: 12px;
 
   cursor: pointer;
+}
+
+.ticket-button:hover {
+  background: #1045a8;
+}
+
+/* =========================
+   SEE MORE
+========================= */
+
+.see-more-container {
+  text-align: center;
+
+  margin-top: 35px;
+}
+
+.see-more-button {
+  padding: 10px 30px;
+
+  background: white;
+
+  color: #1755c9;
+
+  border: 1px solid #1755c9;
+
+  border-radius: 4px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+}
+
+.see-more-button:hover {
+  background: #1755c9;
+  color: white;
 }
 
 /* =========================
@@ -467,21 +567,27 @@ body {
 
 .categories {
   padding: 60px 5%;
-  background: white;
+
+  background: #ffffff;
+
   text-align: center;
 }
 
 .categories h2 {
   font-size: 28px;
+
   font-weight: 500;
+
   margin-bottom: 35px;
 }
 
 .category-container {
   max-width: 1000px;
+
   margin: 0 auto;
 
   display: grid;
+
   grid-template-columns: repeat(4, 1fr);
 
   gap: 20px;
@@ -495,6 +601,8 @@ body {
   border-radius: 8px;
 
   transition: 0.3s;
+
+  cursor: pointer;
 }
 
 .card:hover {
@@ -503,12 +611,19 @@ body {
 
 .category-icon {
   font-size: 32px;
+
   margin-bottom: 10px;
 }
 
 .card h3 {
   font-size: 15px;
+
   font-weight: 500;
+}
+
+.card p {
+  color: #666;
+  font-size: 13px;
 }
 
 /* =========================
@@ -541,13 +656,16 @@ body {
 
 .footer-about h2 {
   color: #0ea5e9;
+
   margin-bottom: 20px;
 }
 
-.footer-about p,
-.footer-column p {
+.footer-about p {
   color: #d1d5db;
+
   line-height: 1.6;
+
+  max-width: 320px;
 }
 
 .footer-column h3,
@@ -555,27 +673,89 @@ body {
   margin-bottom: 20px;
 }
 
-.footer-subscribe input {
+.footer-column p {
+  color: #d1d5db;
+
+  margin: 12px 0;
+}
+
+.social-icons {
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 25px;
+}
+
+.social-icons span {
+  width: 32px;
+  height: 32px;
+
+  background: white;
+
+  color: #111827;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+.footer-subscribe input[type="email"] {
   width: 100%;
+
   padding: 14px;
 
   border: none;
+
   border-radius: 3px;
 
   margin-bottom: 12px;
 }
 
+.footer-subscribe label {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #d1d5db;
+
+  margin-bottom: 15px;
+
+  font-size: 14px;
+}
+
+.footer-subscribe label input {
+  width: 18px;
+  height: 18px;
+}
+
 .footer-subscribe button {
   width: 100%;
+
   padding: 13px;
 
   border: none;
+
   border-radius: 3px;
 
   background: #2563eb;
+
   color: white;
 
   cursor: pointer;
+
+  font-size: 15px;
+}
+
+.footer-subscribe button:hover {
+  background: #1d4ed8;
 }
 
 .footer-bottom {
@@ -588,6 +768,40 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 
   color: #d1d5db;
+
+  font-size: 14px;
+}
+
+/* =========================
+   GENERAL PAGE BUTTONS
+========================= */
+
+.page-box button {
+  width: 100%;
+
+  padding: 14px;
+
+  margin-top: 10px;
+
+  border: none;
+
+  border-radius: 6px;
+
+  background: #0066ff;
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.page-box button:hover {
+  background: #0052cc;
 }
 
 /* =========================
@@ -614,15 +828,48 @@ body {
 
 @media (max-width: 768px) {
   .navbar {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
     padding: 15px 20px;
+
+    display: flex;
+
+    flex-direction: row;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    z-index: 1000;
   }
 
   .logo {
+    color: #0066ff !important;
+
     font-size: 22px;
+
+    font-weight: bold;
   }
 
   .menu-button {
     display: block;
+
+    background: transparent;
+
+    border: none;
+
+    color: white;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    z-index: 1001;
   }
 
   .nav-links {
@@ -630,10 +877,11 @@ body {
 
     position: absolute;
 
-    top: 60px;
+    top: 65px;
+
     right: 20px;
 
-    width: 200px;
+    width: 210px;
 
     flex-direction: column;
 
@@ -641,9 +889,15 @@ body {
 
     background: rgba(0, 0, 0, 0.95);
 
+    padding: 10px 0;
+
+    margin: 0;
+
+    list-style: none;
+
     border-radius: 8px;
 
-    padding: 10px 0;
+    overflow: hidden;
   }
 
   .nav-links.show-menu {
@@ -651,21 +905,267 @@ body {
   }
 
   .nav-links li {
-    padding: 15px 20px;
+    width: 100%;
+
+    padding: 0;
   }
 
-  /* HERO */
+  .nav-links a {
+    display: block;
+
+    width: 100%;
+
+    color: white;
+
+    font-size: 15px;
+
+    padding: 15px 20px;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+  }
+
+  .nav-links a:hover {
+    background: #0066ff;
+
+    color: white;
+  }
 
   .hero {
-    min-height: 620px;
-    padding: 100px 15px 50px;
+    min-height: 600px;
+
+    padding: 100px 15px 40px;
 
     background-position: center;
   }
 
   .hero-box {
+    width: 100%;
+
     max-width: 500px;
+
+    padding: 35px 20px;
+  }
+
+  .hero-box h1 {
+    font-size: 28px;
+  }
+
+  .hero-box h2 {
+    font-size: 25px;
+  }
+
+  .hero-box p {
+    font-size: 15px;
+  }
+
+  .page {
+    padding: 100px 15px 40px;
+  }
+
+  .page-box {
     padding: 30px 20px;
+  }
+
+  .ticket-option {
+    gap: 15px;
+  }
+
+  .ticket-info strong {
+    font-size: 14px;
+  }
+
+  .ticket-price {
+    font-size: 13px;
+  }
+
+  .featured-banner {
+    width: calc(100% - 30px);
+
+    margin: 30px auto;
+
+    min-height: 480px;
+
+    padding: 35px 20px;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+  }
+
+  .featured-content {
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    text-align: center;
+  }
+
+  .featured-info {
+    max-width: 100%;
+  }
+
+  .featured-info h2 {
+    font-size: 28px;
+  }
+
+  .featured-details {
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+  }
+
+  .featured-details span {
+    font-size: 12px;
+
+    padding: 8px 10px;
+  }
+
+  .featured-location {
+    font-size: 14px;
+  }
+
+  .book-btn {
+    width: 100%;
+
+    max-width: 260px;
+  }
+
+  .countdown {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 5px;
+  }
+
+  .time-box {
+    width: 60px;
+
+    height: 70px;
+  }
+
+  .time-box strong {
+    font-size: 28px;
+  }
+
+  .colon {
+    font-size: 28px;
+  }
+
+  .featured-events {
+    padding: 40px 15px;
+  }
+
+  .featured-events h2 {
+    font-size: 28px;
+
+    margin-bottom: 25px;
+  }
+
+  .events-container {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+
+    width: 100%;
+  }
+
+  .event-card {
+    width: 100%;
+  }
+
+  .event-card img {
+    width: 100%;
+
+    height: 200px;
+
+    object-fit: cover;
+  }
+
+  .event-card-content {
+    padding: 15px;
+  }
+
+  .event-card h3 {
+    font-size: 18px;
+  }
+
+  .event-location {
+    font-size: 13px;
+  }
+
+  .categories {
+    padding: 50px 20px;
+  }
+
+  .categories h2 {
+    font-size: 28px;
+  }
+
+  .category-container {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+  }
+
+  .card {
+    padding: 20px 10px;
+  }
+
+  .footer {
+    padding: 40px 20px 20px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+
+  .footer-about p {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    margin-top: 30px;
+  }
+}
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 12px 15px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .hero {
+    min-height: 570px;
+
+    padding: 90px 12px 30px;
+  }
+
+  .hero-box {
+    padding: 30px 18px;
   }
 
   .hero-box h1 {
@@ -680,166 +1180,31 @@ body {
     font-size: 14px;
   }
 
-  /* TICKET ROW */
-
-  .ticket-row {
-    padding: 14px 0;
+  .page {
+    padding: 90px 12px 30px;
   }
 
-  .ticket-info {
-    max-width: 60%;
+  .page-box {
+    padding: 25px 18px;
+  }
+
+  .ticket-option {
+    align-items: flex-start;
+
+    flex-direction: column;
   }
 
   .ticket-controls {
-    gap: 6px;
-  }
-
-  /* FEATURED */
-
-  .featured-banner {
-    width: calc(100% - 30px);
-    margin: 25px auto;
-
-    min-height: 500px;
-
-    padding: 35px 20px;
-
-    border-radius: 8px;
-  }
-
-  .featured-content {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .featured-info {
-    max-width: 100%;
-  }
-
-  .featured-info h2 {
-    font-size: 28px;
-  }
-
-  .featured-details {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .featured-location {
-    font-size: 14px;
-  }
-
-  .book-btn {
     width: 100%;
-    max-width: 260px;
-  }
 
-  /* COUNTDOWN */
-
-  .countdown {
-    justify-content: center;
-  }
-
-  .time-box {
-    width: 60px;
-    height: 70px;
-  }
-
-  .time-box strong {
-    font-size: 28px;
-  }
-
-  .colon {
-    font-size: 28px;
-  }
-
-  /* EVENTS */
-
-  .featured-events {
-    padding: 40px 15px;
-  }
-
-  .events-container {
-    grid-template-columns: 1fr;
-  }
-
-  .event-card img {
-    height: 200px;
-  }
-
-  .event-card h3 {
-    font-size: 18px;
-  }
-
-  .event-location {
-    font-size: 13px;
-  }
-
-  /* CATEGORIES */
-
-  .categories {
-    padding: 50px 20px;
-  }
-
-  .category-container {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* FOOTER */
-
-  .footer {
-    padding: 40px 20px 20px;
-  }
-
-  .footer-container {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-}
-
-/* =========================
-   SMALL PHONES
-========================= */
-
-@media (max-width: 480px) {
-  .hero {
-    min-height: 600px;
-    padding: 90px 12px 35px;
-  }
-
-  .hero-box {
-    padding: 25px 16px;
-  }
-
-  .hero-box h1 {
-    font-size: 23px;
-  }
-
-  .hero-box h2 {
-    font-size: 21px;
-  }
-
-  .ticket-row {
-    padding: 12px 0;
-  }
-
-  .ticket-info {
-    font-size: 13px;
-  }
-
-  .ticket-price {
-    font-size: 12px;
-  }
-
-  .ticket-controls button {
-    width: 29px;
-    height: 29px;
-    font-size: 18px;
+    justify-content: flex-end;
   }
 
   .featured-banner {
     width: calc(100% - 20px);
+
     min-height: 450px;
+
     padding: 30px 15px;
   }
 
@@ -847,8 +1212,13 @@ body {
     font-size: 25px;
   }
 
+  .featured-location {
+    font-size: 13px;
+  }
+
   .time-box {
     width: 55px;
+
     height: 65px;
   }
 
@@ -860,13 +1230,33 @@ body {
     font-size: 25px;
   }
 
+  .featured-events {
+    padding: 35px 12px;
+  }
+
+  .featured-events h2 {
+    font-size: 26px;
+  }
+
+  .event-card img {
+    height: 190px;
+  }
+
+  .event-card h3 {
+    font-size: 17px;
+  }
+
   .category-container {
     grid-template-columns: 1fr;
+  }
+
+  .categories {
+    padding: 40px 15px;
   }
 }
 
 /* =========================
-   DESKTOP
+   DESKTOP MENU
 ========================= */
 
 @media (min-width: 769px) {

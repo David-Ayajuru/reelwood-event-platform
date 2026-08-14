@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function FeaturedBanner() {
   return (
     <section className="featured-banner">
@@ -16,7 +18,13 @@ function FeaturedBanner() {
             behind bori camp, portharcourt, Rivers state
           </p>
 
-          <button className="book-btn">Book A Spot</button>
+          <Link
+            to="/tickets"
+            state={{ eventTitle: "TechUp Portharcourt" }}
+            className="book-btn"
+          >
+            Book A Spot
+          </Link>
         </div>
 
         <div className="countdown">
